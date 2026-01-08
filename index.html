@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paul’s Letters — Pre-Exegesis + Exegesis/Hermeneutics (EN/KO)</title>
+  <style>
+    :root{
+      --bg:#0b0d12; --panel:#121624; --panel2:#0f1320;
+      --text:#e9eefc; --muted:#a9b2cc; --line:rgba(255,255,255,.10);
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --r:18px; --r2:14px;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--sans); color:var(--text); line-height:1.55;
+      background: radial-gradient(1000px 600px at 10% 10%, rgba(100,140,255,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 0%, rgba(255,120,180,.14), transparent 55%),
+                  radial-gradient(900px 600px at 70% 100%, rgba(60,220,160,.12), transparent 60%),
+                  var(--bg);
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:22px 16px 48px;}
+    header{
+      display:flex; gap:14px; justify-content:space-between; align-items:flex-start;
+      padding:18px; border-radius:var(--r); box-shadow:var(--shadow);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    }
+    h1{margin:0 0 6px; font-size:20px}
+    .sub{margin:0; color:var(--muted); font-size:13px}
+    .toolbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end}
+    select, button, input{
+      font-family:inherit; color:var(--text);
+      background:rgba(255,255,255,.05); border:1px solid var(--line);
+      border-radius:12px; padding:9px 10px; font-size:13px; outline:none;
+    }
+    button{cursor:pointer}
+    button:hover{background:rgba(255,255,255,.08)}
+    .pill{
+      border:1px solid var(--line); border-radius:999px; padding:8px 10px;
+      background:rgba(255,255,255,.04); color:var(--muted); font-size:12px;
+      display:flex; gap:8px; align-items:center; white-space:nowrap;
+    }
+    .grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:14px; margin-top:14px;}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} .toolbar{justify-content:flex-start} }
+
+    .card{
+      padding:16px; border-radius:var(--r); box-shadow:var(--shadow);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+    }
+    .card h2{margin:0 0 8px; font-size:16px}
+    .muted{color:var(--muted)}
+    .mono{font-family:var(--mono)}
+    .divider{height:1px; background:var(--line); margin:12px 0}
+
+    details{
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.14);
+      border-radius:var(--r2);
+      padding:10px 12px;
+      margin-top:10px;
+    }
+    summary{
+      cursor:pointer; list-style:none;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      font-weight:800;
+    }
+    summary::-webkit-details-marker{display:none}
+    .hint{color:var(--muted); font-size:12px; font-weight:600}
+    .tagrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+    .tag{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px; color:var(--muted);
+    }
+
+    .qblock{display:grid; gap:10px; margin-top:10px}
+    .q{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:12px;
+    }
+    .qhead{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+    .qtitle{margin:0; font-weight:800; font-size:13px}
+    .qtype{color:var(--muted); font-size:12px; white-space:nowrap}
+    textarea{
+      margin-top:10px; width:100%;
+      min-height:84px; resize:vertical;
+      font-family:inherit; font-size:13px; line-height:1.45;
+      color:var(--text);
+      background:rgba(0,0,0,.20);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px;
+      outline:none;
+    }
+    textarea:focus{border-color:rgba(255,255,255,.22)}
+    .btnrow{display:flex; flex-wrap:wrap; gap:10px}
+    .ghost{background:transparent}
+    .danger{border-color: rgba(255,92,122,.35)}
+    .ok{border-color: rgba(42,214,122,.35)}
+    .small{font-size:12px}
+    .status{
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      border:1px solid var(--line); border-radius:14px;
+      background:rgba(255,255,255,.03);
+      padding:10px 12px;
+      margin-top:10px;
+    }
+    .progress{
+      height:10px; flex:1; border-radius:999px;
+      background:rgba(255,255,255,.08);
+      overflow:hidden; border:1px solid rgba(255,255,255,.08);
+    }
+    .progress > div{height:100%; width:0%; background:rgba(255,255,255,.35)}
+    .note{
+      margin-top:10px;
+      border-left:3px solid rgba(255,255,255,.18);
+      padding-left:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    input[type="search"]{width:100%}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div style="min-width:0">
+      <h1 id="title">Paul’s Letters — Pre-Exegesis + Exegesis/Hermeneutics</h1>
+      <p id="subtitle" class="sub">
+        For each letter: 3 pre-commentary questions (historical/literary/cultural) + 3 exegetical + 3 hermeneutical prompts for the key passage. EN/KO toggle. Saves locally.
+      </p>
+      <div class="tagrow">
+        <span class="tag" id="tagA">Pre-Commentary (H/L/C)</span>
+        <span class="tag" id="tagB">Exegetical (3)</span>
+        <span class="tag" id="tagC">Hermeneutical (3)</span>
+        <span class="tag mono" id="tagD">localStorage</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <span class="pill">
+        <span id="langLabel">Language</span>
+        <select id="langSelect">
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+        </select>
+      </span>
+      <span class="pill">
+        <span id="letterLabel">Letter</span>
+        <select id="letterSelect"></select>
+      </span>
+      <button class="ghost" id="exportBtn"><span id="exportText">Export JSON</span></button>
+      <button class="ghost danger" id="clearBtn"><span id="clearText">Clear This Letter</span></button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2 id="leftTitle">Questions</h2>
+      <div class="divider"></div>
+
+      <input id="search" type="search" placeholder="Search questions (e.g., ‘δικαιοσύνη’, ‘Parousia’, ‘sound doctrine’)" />
+
+      <div class="status">
+        <div class="mono" id="statusText">—</div>
+        <div class="progress" aria-label="Completion progress"><div id="bar"></div></div>
+        <div class="mono" id="statusPct">—</div>
+      </div>
+
+      <details open>
+        <summary>
+          <span id="sec0">0) Paste your passage text (optional)</span>
+          <span class="hint" id="sec0h">click to collapse</span>
+        </summary>
+        <div class="note" id="pasteNote">
+          If you want, paste the key passage in your preferred translation (NRSV/ESV/KO) to annotate it.
+        </div>
+        <textarea id="passageText" placeholder="Paste the key passage text here..."></textarea>
+      </details>
+
+      <details open>
+        <summary>
+          <span id="sec1">1) Pre-commentary questions (Historical / Literary / Cultural)</span>
+          <span class="hint" id="sec1h">3 prompts</span>
+        </summary>
+        <div id="preQs" class="qblock"></div>
+      </details>
+
+      <details open>
+        <summary>
+          <span id="sec2">2) Exegetical questions on the key passage</span>
+          <span class="hint" id="sec2h">3 prompts</span>
+        </summary>
+        <div id="exeQs" class="qblock"></div>
+      </details>
+
+      <details open>
+        <summary>
+          <span id="sec3">3) Hermeneutical questions (today’s translation into practice)</span>
+          <span class="hint" id="sec3h">3 prompts</span>
+        </summary>
+        <div id="hermQs" class="qblock"></div>
+      </details>
+
+      <div class="divider"></div>
+      <div class="btnrow">
+        <button id="saveBtn" class="ghost ok"><span id="saveText">Save</span></button>
+        <button id="copyBtn" class="ghost"><span id="copyText">Copy Answers</span></button>
+      </div>
+      <p class="note small" id="footerNote">
+        Auto-saves on typing. Export JSON for Notion / archiving.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 id="rightTitle">Letter Snapshot</h2>
+      <div class="divider"></div>
+      <div id="snapshot" class="muted small">—</div>
+      <div class="divider"></div>
+      <details open>
+        <summary>
+          <span id="legendTitle">How to use (10–15 min)</span>
+          <span class="hint" id="legendHint">click</span>
+        </summary>
+        <ol class="muted" id="howList" style="margin:10px 0 0 18px; padding:0;">
+          <li>Answer 3 pre-questions (H/L/C) to lock context.</li>
+          <li>Answer 3 exegetical questions focusing on terms/logic/intertext.</li>
+          <li>Answer 3 hermeneutical questions: practice + justice safeguard.</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script>
+/** ===========================
+ * i18n (UI)
+ * =========================== */
+const UI = {
+  en:{
+    title:"Paul’s Letters — Pre-Exegesis + Exegesis/Hermeneutics",
+    subtitle:"For each letter: 3 pre-commentary questions (historical/literary/cultural) + 3 exegetical + 3 hermeneutical prompts for the key passage. EN/KO toggle. Saves locally.",
+    tags:["Pre-Commentary (H/L/C)","Exegetical (3)","Hermeneutical (3)","localStorage"],
+    labels:{lang:"Language", letter:"Letter"},
+    left:"Questions",
+    right:"Letter Snapshot",
+    searchPh:"Search questions (e.g., ‘δικαιοσύνη’, ‘Parousia’, ‘sound doctrine’)",
+    sec0:"0) Paste your passage text (optional)",
+    sec0h:"click to collapse",
+    pasteNote:"If you want, paste the key passage in your preferred translation (NRSV/ESV/KO) to annotate it.",
+    sec1:"1) Pre-commentary questions (Historical / Literary / Cultural)",
+    sec2:"2) Exegetical questions on the key passage",
+    sec3:"3) Hermeneutical questions (today’s translation into practice)",
+    three:"3 prompts",
+    save:"Save",
+    copy:"Copy Answers",
+    export:"Export JSON",
+    clear:"Clear This Letter",
+    footer:"Auto-saves on typing. Export JSON for Notion / archiving.",
+    howTitle:"How to use (10–15 min)",
+    how:["Answer 3 pre-questions (H/L/C) to lock context.",
+         "Answer 3 exegetical questions focusing on terms/logic/intertext.",
+         "Answer 3 hermeneutical questions: practice + justice safeguard."],
+    status:(done,total)=>`Completed: ${done}/${total}`,
+    copied:"Copied to clipboard.",
+    cleared:"Cleared answers for this letter.",
+    types:{H:"Historical", L:"Literary", C:"Cultural", EX:"Exegetical", HE:"Hermeneutical"},
+    placeholders:{
+      passage:"Paste the key passage text here...",
+      answer:"Write your answer here..."
+    }
+  },
+  ko:{
+    title:"바울 서신 — 사전 주해 + 주해/해석학 (EN/KO)",
+    subtitle:"각 서신별: 사전 주해(역사/문학/문화) 3문항 + 핵심구절 주해 3문항 + 해석학 3문항. 영/한 토글. 로컬 저장.",
+    tags:["사전 주해(H/L/C)","주해(3)","해석학(3)","localStorage"],
+    labels:{lang:"언어", letter:"서신"},
+    left:"질문",
+    right:"서신 스냅샷",
+    searchPh:"질문 검색 (예: ‘δικαιοσύνη’, ‘재림’, ‘건전 교훈’)",
+    sec0:"0) 본문 텍스트 붙여넣기(선택)",
+    sec0h:"접기/펼치기",
+    pasteNote:"원하면 NRSV/ESV/개역/새번역 등 원하는 번역으로 핵심 본문을 붙여넣고 표시하며 분석하세요.",
+    sec1:"1) 사전 주해 질문 (역사 / 문학 / 문화)",
+    sec2:"2) 핵심구절 주해 질문",
+    sec3:"3) 해석학 질문 (오늘의 실천으로 번역)",
+    three:"3문항",
+    save:"저장",
+    copy:"답변 복사",
+    export:"JSON 내보내기",
+    clear:"이 서신 답변 삭제",
+    footer:"타이핑 시 자동 저장됩니다. JSON 내보내기로 Notion/아카이브에 저장하세요.",
+    howTitle:"사용법(10–15분)",
+    how:["사전 주해 3문항(H/L/C)으로 맥락을 고정합니다.",
+         "주해 3문항은 용어/논리/상호본문(intertext)에 집중합니다.",
+         "해석학 3문항은 실천 + 취약자 보호(정의 방패)로 번역합니다."],
+    status:(done,total)=>`완료: ${done}/${total}`,
+    copied:"클립보드에 복사했습니다.",
+    cleared:"이 서신의 답변을 삭제했습니다.",
+    types:{H:"역사", L:"문학", C:"문화", EX:"주해", HE:"해석학"},
+    placeholders:{
+      passage:"핵심 본문 텍스트를 여기에 붙여넣으세요...",
+      answer:"여기에 답변을 작성하세요..."
+    }
+  }
+};
+
+/** ===========================
+ * Letter metadata (for specific prompts)
+ * =========================== */
+const LETTERS = [
+  {
+    id:"rom",
+    name:{en:"Romans", ko:"로마서"},
+    keyPassage:{en:"Rom 1:16–17", ko:"롬 1:16–17"},
+    situation:{
+      en:"Jew–Gentile identity tension; ‘weak/strong’ disputes; unity at the table.",
+      ko:"유대/이방 정체성 긴장; ‘약함/강함’ 논쟁; 식탁 공동체의 일치."
+    },
+    literaryCtx:{
+      en:"Thesis statement in the opening (1:1–17) that frames the whole argument.",
+      ko:"서론(1:1–17) 속 논제 진술로 전체 논증을 여는 핵심 구절."
+    },
+    cultural:{
+      en:"Honor/shame, patronage networks, ethnic boundary markers (food, purity).",
+      ko:"명예/수치, 후원-의존 관계, 민족 경계 표지(음식/정결)."
+    },
+    terms:[
+      {gr:"εὐαγγέλιον", tr:"euangelion", gl:{en:"good news", ko:"복음"}},
+      {gr:"δύναμις", tr:"dynamis", gl:{en:"power", ko:"능력"}},
+      {gr:"δικαιοσύνη", tr:"dikaiosynē", gl:{en:"righteousness/justice", ko:"의/정의"}},
+      {gr:"πίστις", tr:"pistis", gl:{en:"faith/faithfulness", ko:"믿음/신실함"}}
+    ]
+  },
+  {
+    id:"1cor",
+    name:{en:"1 Corinthians", ko:"고린도전서"},
+    keyPassage:{en:"1 Cor 13:13 (within 12–14)", ko:"고전 13:13 (12–14 문맥)"},
+    situation:{
+      en:"Factionalism, status competition, worship disorder; gifts used without love.",
+      ko:"분파·지위 경쟁·예배 무질서; 사랑 없이 은사를 남용."
+    },
+    literaryCtx:{
+      en:"The ‘love chapter’ strategically placed between gifts (12) and worship order (14).",
+      ko:"은사(12)와 예배 질서(14) 사이에 배치된 핵심 전환부."
+    },
+    cultural:{
+      en:"Public honor contests, rhetoric display, elite banquet dynamics affecting the poor.",
+      ko:"공적 명예 경쟁, 수사 과시, 상류층 연회 문화가 약자를 압박."
+    },
+    terms:[
+      {gr:"ἀγάπη", tr:"agapē", gl:{en:"love", ko:"사랑"}},
+      {gr:"οἰκοδομή", tr:"oikodomē", gl:{en:"edification/building up", ko:"세움"}},
+      {gr:"χάρισμα", tr:"charisma", gl:{en:"gift", ko:"은사"}}
+    ]
+  },
+  {
+    id:"2cor",
+    name:{en:"2 Corinthians", ko:"고린도후서"},
+    keyPassage:{en:"2 Cor 12:9", ko:"고후 12:9"},
+    situation:{
+      en:"Authority contested; ‘super-apostles’ rhetoric; boasting and power-style conflict.",
+      ko:"사도권 논쟁; ‘슈퍼 사도’ 수사; 자랑/권력 스타일 갈등."
+    },
+    literaryCtx:{
+      en:"In the ‘boasting’ section (10–13); climax of the ‘thorn’ narrative.",
+      ko:"10–13장 ‘자랑’ 논쟁부; ‘가시’ 이야기의 절정."
+    },
+    cultural:{
+      en:"Ancient boasting culture, patronage expectations, honor/shame pressure on leaders.",
+      ko:"고대 자랑 문화, 후원 기대, 리더에게 가해지는 명예/수치 압력."
+    },
+    terms:[
+      {gr:"χάρις", tr:"charis", gl:{en:"grace", ko:"은혜"}},
+      {gr:"ἀσθένεια", tr:"astheneia", gl:{en:"weakness", ko:"약함"}},
+      {gr:"δύναμις", tr:"dynamis", gl:{en:"power", ko:"능력"}}
+    ]
+  },
+  {
+    id:"gal",
+    name:{en:"Galatians", ko:"갈라디아서"},
+    keyPassage:{en:"Gal 5:1", ko:"갈 5:1"},
+    situation:{
+      en:"Circumcision/‘works of law’ demanded as boundary for full belonging.",
+      ko:"완전한 소속을 위해 할례/‘율법의 행위’를 요구하는 경계 전쟁."
+    },
+    literaryCtx:{
+      en:"Pivot from theological argument (1–4) to ethical exhortation (5–6).",
+      ko:"신학 논증(1–4)에서 윤리 권면(5–6)으로 넘어가는 전환점."
+    },
+    cultural:{
+      en:"Circumcision as identity marker; table-fellowship politics; shame/exclusion mechanisms.",
+      ko:"할례라는 정체성 표지; 식탁 교제 정치; 수치/배제 메커니즘."
+    },
+    terms:[
+      {gr:"ἐλευθερία", tr:"eleutheria", gl:{en:"freedom", ko:"자유"}},
+      {gr:"νόμος", tr:"nomos", gl:{en:"law", ko:"율법"}},
+      {gr:"πνεῦμα", tr:"pneuma", gl:{en:"Spirit", ko:"성령"}}
+    ]
+  },
+  {
+    id:"1th",
+    name:{en:"1 Thessalonians", ko:"데살로니가전서"},
+    keyPassage:{en:"1 Thess 4:13–18", ko:"살전 4:13–18"},
+    situation:{
+      en:"Grief/anxiety: believers died before the expected Parousia; persecution pressure.",
+      ko:"애도/불안: 재림 전에 성도가 죽음; 박해 압력."
+    },
+    literaryCtx:{
+      en:"Part of ethical/communal exhortations (4–5); ends with mutual encouragement (4:18).",
+      ko:"4–5장 권면부에 위치; 4:18 ‘서로 위로/권면’으로 마침."
+    },
+    cultural:{
+      en:"Greco-Roman mourning practices; civic-religious pressure; eschatological expectations.",
+      ko:"헬라-로마 애도 관습; 시민 종교 압력; 종말 기대."
+    },
+    terms:[
+      {gr:"παρουσία", tr:"parousia", gl:{en:"coming/presence", ko:"(주님의) 임하심/재림"}},
+      {gr:"ἐλπίς", tr:"elpis", gl:{en:"hope", ko:"소망"}},
+      {gr:"παρακαλέω", tr:"parakaleō", gl:{en:"encourage/comfort", ko:"권면/위로"}}
+    ]
+  },
+  {
+    id:"2th",
+    name:{en:"2 Thessalonians", ko:"데살로니가후서"},
+    keyPassage:{en:"2 Thess 2:15", ko:"살후 2:15"},
+    situation:{
+      en:"Misinformation/forged signals about ‘Day of the Lord’ leading to panic and idleness.",
+      ko:"‘주의 날’ 오정보/가짜 신호로 공황·무위(게으름) 발생."
+    },
+    literaryCtx:{
+      en:"After correction of eschatological confusion (2:1–12); anchor command to ‘stand firm’.",
+      ko:"2:1–12의 혼란 교정 이후; ‘굳게 서라’는 고정 명령."
+    },
+    cultural:{
+      en:"Rumor/letter-forgery risk; patronage freeloading; communal resource strain.",
+      ko:"소문/위조 서신 위험; 후원-기생; 공동체 자원 압박."
+    },
+    terms:[
+      {gr:"στήκετε", tr:"stēkete", gl:{en:"stand firm", ko:"굳게 서라"}},
+      {gr:"παράδοσις", tr:"paradosis", gl:{en:"tradition/teaching handed down", ko:"전승/전달된 가르침"}},
+      {gr:"ὑπομονή", tr:"hypomonē", gl:{en:"endurance", ko:"인내"}}
+    ]
+  },
+  {
+    id:"1tim",
+    name:{en:"1 Timothy", ko:"디모데전서"},
+    keyPassage:{en:"1 Tim 4:16", ko:"딤전 4:16"},
+    situation:{
+      en:"False teaching + disorder; protection of vulnerable (e.g., widows); leadership integrity.",
+      ko:"거짓 교훈 + 혼란; 취약자(과부 등) 보호; 리더십 신뢰."
+    },
+    literaryCtx:{
+      en:"In Timothy’s ministerial charge (4:6–16): formation via life + teaching together.",
+      ko:"4:6–16의 사역 지침부: ‘삶+가르침’의 결합으로 형성."
+    },
+    cultural:{
+      en:"Household management norms; patronage; reputation among outsiders; resource allocation.",
+      ko:"가정 관리 규범; 후원 구조; 대외 평판; 자원 배분."
+    },
+    terms:[
+      {gr:"διδασκαλία", tr:"didaskalia", gl:{en:"teaching", ko:"가르침"}},
+      {gr:"εὐσέβεια", tr:"eusebeia", gl:{en:"godliness", ko:"경건"}},
+      {gr:"σῴζω", tr:"sōzō", gl:{en:"save/heal", ko:"구원/치유"}}
+    ]
+  },
+  {
+    id:"2tim",
+    name:{en:"2 Timothy", ko:"디모데후서"},
+    keyPassage:{en:"2 Tim 3:16–17", ko:"딤후 3:16–17"},
+    situation:{
+      en:"Paul near death; Timothy pressured; need for resilient transmission and Scripture-formed agency.",
+      ko:"바울의 임박한 죽음; 디모데 위축; 전승과 성경-형성 주체성 필요."
+    },
+    literaryCtx:{
+      en:"In warning about ‘last days’ and false teachers (3:1–9) + call to remain in Scripture (3:14–17).",
+      ko:"‘말세’ 경고(3:1–9) + 성경에 거하라는 권면(3:14–17) 안에 위치."
+    },
+    cultural:{
+      en:"Teacher–disciple formation (paideia); rhetorical persuasion; community memory under persecution.",
+      ko:"스승-제자 형성(파이데이아); 설득 수사; 박해 속 공동체 기억."
+    },
+    terms:[
+      {gr:"θεόπνευστος", tr:"theopneustos", gl:{en:"God-breathed", ko:"하나님께서 숨 불어넣으심"}},
+      {gr:"ἄρτιος", tr:"artios", gl:{en:"complete/fit", ko:"온전한/적합한"}},
+      {gr:"ἐξαρτίζω", tr:"exartizō", gl:{en:"equip fully", ko:"완전히 갖추게 하다"}}
+    ]
+  },
+  {
+    id:"titus",
+    name:{en:"Titus", ko:"디도서"},
+    keyPassage:{en:"Titus 2:1", ko:"딛 2:1"},
+    situation:{
+      en:"Deceptive teachers and disorder; need for trustworthy local order and ‘healthy doctrine’.",
+      ko:"기만적 교사와 무질서; 지역 질서와 ‘건강한 교훈’ 필요."
+    },
+    literaryCtx:{
+      en:"Introduces household/community exhortations (2:1–10); ‘sound teaching’ as social health.",
+      ko:"2:1–10 가정/공동체 권면의 도입; ‘건전 교훈’이 사회적 건강으로 작동."
+    },
+    cultural:{
+      en:"Household codes, public reputation, gender/age roles, outsider scrutiny in Greco-Roman towns.",
+      ko:"가정규범, 공적 평판, 성/연령 역할, 외부 시선이 강한 도시 문화."
+    },
+    terms:[
+      {gr:"ὑγιαίνω", tr:"hygiainō", gl:{en:"be healthy/sound", ko:"건강하다/건전하다"}},
+      {gr:"διδασκαλία", tr:"didaskalia", gl:{en:"teaching", ko:"가르침"}},
+      {gr:"καλὸν ἔργον", tr:"kalon ergon", gl:{en:"good work", ko:"선한 일"}}
+    ]
+  }
+];
+
+/** ===========================
+ * Prompts (letter-specific; 3 pre + 3 exe + 3 herm)
+ * =========================== */
+function buildPrompts(letter){
+  const T = letter.terms;
+  const termLineEn = T.map(x=>`${x.gr} (${x.tr}) = ${x.gl.en}`).join(", ");
+  const termLineKo = T.map(x=>`${x.gr} (${x.tr}) = ${x.gl.ko}`).join(", ");
+
+  // Pre-commentary: Historical / Literary / Cultural
+  const pre = [
+    {
+      id:"preH",
+      type:"H",
+      q:{
+        en:`(Historical) What concrete historical situation likely triggered ${letter.name.en} (date/location/opponents), and how does that crisis shape the urgency of ${letter.keyPassage.en}?`,
+        ko:`(역사) ${letter.name.ko}의 촉발 상황(연대/장소/상대/사건)을 무엇으로 재구성할 수 있으며, 그 위기가 ${letter.keyPassage.ko}의 긴급성을 어떻게 형성하나요?`
+      }
+    },
+    {
+      id:"preL",
+      type:"L",
+      q:{
+        en:`(Literary) Where does ${letter.keyPassage.en} sit in the letter’s structure, and what is its rhetorical function (thesis / pivot / climax / application) within the surrounding argument?`,
+        ko:`(문학) ${letter.keyPassage.ko}는 서신 구조 어디에 위치하며, 주변 논증 속에서 어떤 수사적 기능(논제/전환/절정/적용)을 수행하나요?`
+      }
+    },
+    {
+      id:"preC",
+      type:"C",
+      q:{
+        en:`(Cultural) Which first-century social practices or assumptions (${letter.cultural.en}) are operating in the background, and how would the original audience ‘hear’ ${letter.keyPassage.en} in that world?`,
+        ko:`(문화) 1세기 사회 관습/전제가 (${letter.cultural.ko}) 어떻게 배경에서 작동하며, 원청중은 그 세계에서 ${letter.keyPassage.ko}를 어떻게 ‘들었을까요’?`
+      }
+    }
+  ];
+
+  // Exegetical (3): terms, logic/syntax, intertext/discourse
+  const exe = [
+    {
+      id:"exe1",
+      type:"EX",
+      q:{
+        en:`(Exegetical 1) Key terms: Identify 2–3 terms in/near ${letter.keyPassage.en} that carry the argument. Use brief glosses and note semantic range. Suggested anchors: ${termLineEn}.`,
+        ko:`(주해 1) 핵심 용어: ${letter.keyPassage.ko} 주변에서 논증을 운반하는 2–3개 용어를 고르세요. 간단한 글로스와 의미 범위를 적으세요. 힌트: ${termLineKo}.`
+      }
+    },
+    {
+      id:"exe2",
+      type:"EX",
+      q:{
+        en:`(Exegetical 2) Syntax/logic: What is the main claim in ${letter.keyPassage.en}, and what are the grounds/means/result clauses? Paraphrase the logic in one sentence.`,
+        ko:`(주해 2) 문법/논리: ${letter.keyPassage.ko}의 핵심 주장과 근거/수단/결과 절은 무엇인가요? 한 문장으로 논리를 재진술해 보세요.`
+      }
+    },
+    {
+      id:"exe3",
+      type:"EX",
+      q:{
+        en:`(Exegetical 3) Discourse & intertext: What OT/Second Temple echoes or Pauline parallels illuminate ${letter.keyPassage.en}, and how do they sharpen its meaning in context?`,
+        ko:`(주해 3) 담화 & 상호본문: ${letter.keyPassage.ko}를 밝히는 구약/제2성전기 메아리 혹은 바울 서신 내 평행 구절은 무엇이며, 맥락에서 의미를 어떻게 선명하게 하나요?`
+      }
+    }
+  ];
+
+  // Hermeneutical (3): today-analogy, high-touch practice, justice shield
+  const herm = [
+    {
+      id:"herm1",
+      type:"HE",
+      q:{
+        en:`(Hermeneutical 1) Today’s analogue: What contemporary ‘crisis node’ mirrors the original problem (${letter.situation.en}) in your community/context? Name it precisely.`,
+        ko:`(해석학 1) 오늘의 유사 상황: 원문 위기(${letter.situation.ko})와 유사한 ‘위기 노드’가 당신의 공동체/맥락에 있다면 무엇인가요? 구체적으로 명명하세요.`
+      }
+    },
+    {
+      id:"herm2",
+      type:"HE",
+      q:{
+        en:`(Hermeneutical 2) High-touch practice: If ${letter.keyPassage.en} is a formation device, what 1 weekly embodied practice would you install (table, speech, money, care, teaching)?`,
+        ko:`(해석학 2) 하이-터치 실천: ${letter.keyPassage.ko}가 형성 장치라면, 당신은 주 1회 어떤 ‘몸의 실천’(식탁/말/돈/돌봄/가르침)을 설치하겠나요?`
+      }
+    },
+    {
+      id:"herm3",
+      type:"HE",
+      q:{
+        en:`(Hermeneutical 3) Justice shield 🛡️: What concrete safeguard prevents harm/exclusion/exploitation while applying ${letter.keyPassage.en}? Who does it protect, and how will you measure it?`,
+        ko:`(해석학 3) 정의 방패 🛡️: ${letter.keyPassage.ko}를 적용할 때 해/배제/착취를 막는 ‘구체적 보호장치’는 무엇인가요? 누구를 보호하며, 어떤 지표로 점검하겠나요?`
+      }
+    }
+  ];
+
+  return {pre, exe, herm};
+}
+
+/** ===========================
+ * State + storage
+ * =========================== */
+const STORE = "paul_pre_exe_app_v1";
+const state = { lang:"en", letterId: LETTERS[0].id, draft:{} };
+
+function $(id){ return document.getElementById(id); }
+function L(){ return UI[state.lang]; }
+
+function keyFor(letterId){ return `${STORE}::${letterId}`; }
+
+function loadLetterDraft(letterId){
+  try{
+    const raw = localStorage.getItem(keyFor(letterId));
+    return raw ? JSON.parse(raw) : {};
+  }catch(e){ return {}; }
+}
+function saveLetterDraft(letterId, draft){
+  localStorage.setItem(keyFor(letterId), JSON.stringify(draft || {}));
+}
+
+function loadApp(){
+  try{
+    const raw = localStorage.getItem(STORE);
+    if(!raw) return;
+    const s = JSON.parse(raw);
+    if(s.lang) state.lang = s.lang;
+    if(s.letterId) state.letterId = s.letterId;
+  }catch(e){}
+}
+function saveApp(){
+  localStorage.setItem(STORE, JSON.stringify({lang:state.lang, letterId:state.letterId}));
+}
+
+/** ===========================
+ * Render
+ * =========================== */
+function renderHeader(){
+  $("title").textContent = L().title;
+  $("subtitle").textContent = L().subtitle;
+
+  $("tagA").textContent = L().tags[0];
+  $("tagB").textContent = L().tags[1];
+  $("tagC").textContent = L().tags[2];
+  $("tagD").textContent = L().tags[3];
+
+  $("langLabel").textContent = L().labels.lang;
+  $("letterLabel").textContent = L().labels.letter;
+
+  $("leftTitle").textContent = L().left;
+  $("rightTitle").textContent = L().right;
+
+  $("search").placeholder = L().searchPh;
+
+  $("sec0").textContent = L().sec0;
+  $("sec0h").textContent = L().sec0h;
+  $("pasteNote").textContent = L().pasteNote;
+  $("passageText").placeholder = L().placeholders.passage;
+
+  $("sec1").textContent = L().sec1;
+  $("sec2").textContent = L().sec2;
+  $("sec3").textContent = L().sec3;
+  $("sec1h").textContent = L().three;
+  $("sec2h").textContent = L().three;
+  $("sec3h").textContent = L().three;
+
+  $("saveText").textContent = L().save;
+  $("copyText").textContent = L().copy;
+  $("exportText").textContent = L().export;
+  $("clearText").textContent = L().clear;
+  $("footerNote").textContent = L().footer;
+
+  $("legendTitle").textContent = L().howTitle;
+  $("legendHint").textContent = "click";
+  $("howList").innerHTML = L().how.map(x=>`<li>${escapeHtml(x)}</li>`).join("");
+}
+
+function renderLetterSelect(){
+  const sel = $("letterSelect");
+  sel.innerHTML = "";
+  for(const it of LETTERS){
+    const opt = document.createElement("option");
+    opt.value = it.id;
+    opt.textContent = it.name[state.lang];
+    sel.appendChild(opt);
+  }
+  sel.value = state.letterId;
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, (m)=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[m]);
+}
+
+function renderSnapshot(letter){
+  const termLine = (state.lang==="en")
+    ? letter.terms.map(x=>`${x.gr} (${x.tr}) → ${x.gl.en}`).join("<br/>")
+    : letter.terms.map(x=>`${x.gr} (${x.tr}) → ${x.gl.ko}`).join("<br/>");
+
+  $("snapshot").innerHTML = `
+    <div class="tagrow" style="margin-top:0">
+      <span class="tag"><b>${escapeHtml(letter.name[state.lang])}</b></span>
+      <span class="tag mono">${escapeHtml(letter.keyPassage[state.lang])}</span>
+    </div>
+    <div class="divider"></div>
+    <div class="muted"><b>${escapeHtml(state.lang==="en" ? "Situation:" : "상황:")}</b> ${escapeHtml(letter.situation[state.lang])}</div>
+    <div class="muted" style="margin-top:8px"><b>${escapeHtml(state.lang==="en" ? "Literary location:" : "문학적 위치:")}</b> ${escapeHtml(letter.literaryCtx[state.lang])}</div>
+    <div class="muted" style="margin-top:8px"><b>${escapeHtml(state.lang==="en" ? "Cultural background:" : "문화 배경:")}</b> ${escapeHtml(letter.cultural[state.lang])}</div>
+    <div class="divider"></div>
+    <div class="muted"><b>${escapeHtml(state.lang==="en" ? "Key terms (anchors):" : "핵심 용어(앵커):")}</b></div>
+    <div class="mono" style="margin-top:6px">${termLine}</div>
+  `;
+}
+
+function renderQuestions(letter){
+  const prompts = buildPrompts(letter);
+  const draft = state.draft;
+
+  // passage text
+  $("passageText").value = draft.passageText || "";
+
+  const qFilter = $("search").value.trim().toLowerCase();
+
+  function qHTML(item, idx){
+    const qText = item.q[state.lang];
+    const id = item.id;
+    const typeLabel = L().types[item.type] || item.type;
+
+    // filter
+    if(qFilter){
+      const blob = (qText + " " + (draft[id]||"")).toLowerCase();
+      if(!blob.includes(qFilter)) return "";
+    }
+
+    return `
+      <div class="q">
+        <div class="qhead">
+          <p class="qtitle">${idx}. ${escapeHtml(qText)}</p>
+          <div class="qtype">${escapeHtml(typeLabel)}</div>
+        </div>
+        <textarea data-qid="${escapeHtml(id)}" placeholder="${escapeHtml(L().placeholders.answer)}">${escapeHtml(draft[id]||"")}</textarea>
+      </div>
+    `;
+  }
+
+  $("preQs").innerHTML = prompts.pre.map((it,i)=>qHTML(it, i+1)).join("") || `<p class="muted">${escapeHtml(state.lang==="en" ? "No matches." : "검색 결과 없음.")}</p>`;
+  $("exeQs").innerHTML = prompts.exe.map((it,i)=>qHTML(it, i+1)).join("") || `<p class="muted">${escapeHtml(state.lang==="en" ? "No matches." : "검색 결과 없음.")}</p>`;
+  $("hermQs").innerHTML = prompts.herm.map((it,i)=>qHTML(it, i+1)).join("") || `<p class="muted">${escapeHtml(state.lang==="en" ? "No matches." : "검색 결과 없음.")}</p>`;
+
+  // bind textarea autosave
+  document.querySelectorAll("textarea[data-qid]").forEach(el=>{
+    el.addEventListener("input", ()=>{
+      const qid = el.getAttribute("data-qid");
+      state.draft[qid] = el.value;
+      saveLetterDraft(state.letterId, state.draft);
+      updateStatus(letter);
+    });
+  });
+  $("passageText").addEventListener("input", ()=>{
+    state.draft.passageText = $("passageText").value;
+    saveLetterDraft(state.letterId, state.draft);
+    updateStatus(letter);
+  });
+
+  updateStatus(letter);
+}
+
+function updateStatus(letter){
+  const prompts = buildPrompts(letter);
+  const allIds = ["passageText", ...prompts.pre.map(x=>x.id), ...prompts.exe.map(x=>x.id), ...prompts.herm.map(x=>x.id)];
+  const total = allIds.length;
+  let done = 0;
+
+  for(const id of allIds){
+    const v = (id==="passageText") ? (state.draft.passageText||"") : (state.draft[id]||"");
+    if(String(v).trim().length>0) done++;
+  }
+  $("statusText").textContent = L().status(done,total);
+  const pct = Math.round((done/total)*100);
+  $("statusPct").textContent = `${pct}%`;
+  $("bar").style.width = `${pct}%`;
+}
+
+/** ===========================
+ * Actions
+ * =========================== */
+function onLetterChange(){
+  const id = $("letterSelect").value;
+  state.letterId = id;
+  saveApp();
+  state.draft = loadLetterDraft(id);
+  const letter = LETTERS.find(x=>x.id===id);
+  renderSnapshot(letter);
+  renderQuestions(letter);
+}
+
+function onLangChange(){
+  state.lang = $("langSelect").value;
+  saveApp();
+  renderHeader();
+  renderLetterSelect();
+  const letter = LETTERS.find(x=>x.id===state.letterId);
+  renderSnapshot(letter);
+  renderQuestions(letter);
+}
+
+function clearThisLetter(){
+  localStorage.removeItem(keyFor(state.letterId));
+  state.draft = {};
+  const letter = LETTERS.find(x=>x.id===state.letterId);
+  renderQuestions(letter);
+  alert(L().cleared);
+}
+
+function exportJSON(){
+  const out = {};
+  for(const lt of LETTERS){
+    out[lt.id] = loadLetterDraft(lt.id);
+  }
+  const blob = new Blob([JSON.stringify(out, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `paul_letters_answers_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function copyAnswers(){
+  const letter = LETTERS.find(x=>x.id===state.letterId);
+  const prompts = buildPrompts(letter);
+  const lines = [];
+
+  lines.push(`${letter.name.en} / ${letter.name.ko}`);
+  lines.push(`Key passage: ${letter.keyPassage.en} / ${letter.keyPassage.ko}`);
+  lines.push("");
+
+  if(state.draft.passageText && state.draft.passageText.trim()){
+    lines.push("[Passage Text]");
+    lines.push(state.draft.passageText.trim());
+    lines.push("");
+  }
+
+  function addSection(titleEn, titleKo, arr){
+    lines.push(`${titleEn} / ${titleKo}`);
+    for(const it of arr){
+      lines.push(`- ${it.q.en}`);
+      lines.push(`  EN: ${(state.draft[it.id]||"").trim()}`);
+      lines.push(`- ${it.q.ko}`);
+      lines.push(`  KO: ${(state.draft[it.id]||"").trim()}`);
+      lines.push("");
+    }
+  }
+
+  addSection("Pre-commentary (H/L/C)", "사전 주해(H/L/C)", prompts.pre);
+  addSection("Exegetical (3)", "주해(3)", prompts.exe);
+  addSection("Hermeneutical (3)", "해석학(3)", prompts.herm);
+
+  navigator.clipboard.writeText(lines.join("\n")).then(()=>alert(L().copied));
+}
+
+/** ===========================
+ * Init
+ * =========================== */
+(function init(){
+  loadApp();
+  $("langSelect").value = state.lang;
+  renderHeader();
+  renderLetterSelect();
+
+  if(!LETTERS.some(x=>x.id===state.letterId)) state.letterId = LETTERS[0].id;
+  $("letterSelect").value = state.letterId;
+
+  state.draft = loadLetterDraft(state.letterId);
+  const letter = LETTERS.find(x=>x.id===state.letterId);
+  renderSnapshot(letter);
+  renderQuestions(letter);
+
+  $("letterSelect").addEventListener("change", onLetterChange);
+  $("langSelect").addEventListener("change", onLangChange);
+  $("clearBtn").addEventListener("click", clearThisLetter);
+  $("exportBtn").addEventListener("click", exportJSON);
+  $("copyBtn").addEventListener("click", copyAnswers);
+  $("saveBtn").addEventListener("click", ()=>saveLetterDraft(state.letterId, state.draft));
+  $("search").addEventListener("input", ()=>renderQuestions(letter));
+})();
+</script>
+</body>
+</html>
